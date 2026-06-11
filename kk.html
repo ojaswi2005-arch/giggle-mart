@@ -1,0 +1,605 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0px;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: rgb(241, 241, 241);
+        }
+
+        .navbar {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 1px solid #e6e6e6;
+            background-color: white;
+            box-shadow: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .search-box {
+            width: 40%;
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            padding: 10px 15px;
+            border-radius: 7px;
+            gap: 10px;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 18px;
+        }
+
+        .icons {
+            display: flex;
+            gap: 25px;
+            text-align: center;
+            font-size: 20px;
+            font-family: sans-serif;
+        }
+
+        .header {
+            width: 100%;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 50px;
+            border-bottom: 1px solid #e6e6e6;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 10px;
+        }
+
+        .content {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .content img {
+            width: 70px;
+            height: 70px;
+        }
+
+        .content p {
+            font-size: 14px;
+            color: #333;
+            font-weight: bold;
+            font-family: Arial;
+        }
+
+
+
+        .top-deals-section {
+            padding: 20px 40px;
+            background-color: white;
+            border: 1px solid grey;
+
+        }
+
+        .top-deals-section h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+            color: #333;
+            font-family: Arial;
+        }
+
+        .deals-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+        }
+
+        .deal-item {
+            width: 400px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .deal-item img {
+            width: 140px;
+            height: 200px;
+            border-radius: 4px;
+            object-fit: contain;
+        }
+
+        .deal-item h4 {
+            font-size: 25px;
+            margin: 8px 0 4px;
+            color: #222;
+        }
+
+        .deal-item p {
+            font-size: 20px;
+            color: #555;
+        }
+
+        .big-banner {
+
+
+            border-radius: 6px;
+        }
+
+        .big-banner img {
+            width: 250px;
+            height: auto;
+        }
+
+
+        .wrapper {
+            display: flex;
+            gap: 15px;
+        }
+
+        .main {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            
+            background-color: white;
+            height: 500px;
+            width: 500px;
+            
+
+
+
+        }
+
+        .hello {
+            height: 200px;
+            width: 300x;
+            border: 1px solid rgb(238, 236, 236);
+            background-color: white;
+            margin: 30px;
+            padding: 10px;
+            border-radius: 3px;
+            text-align: center;
+        }
+
+        .hello img {
+            height: 150px;
+            
+        }
+        .hello p{
+            font-size: 16px;
+            font-family: Arial;
+            
+        }
+        .hello span{
+            color: green;
+            font-weight: bolder;
+            font-size: 20px;
+        }
+        .hey{
+           height: 200px;
+            width: 300x;
+            
+            background-color: white;
+           
+            border-radius: 3px;
+             
+        }
+        .hey img{
+            height: 500px;
+            width: 490px;
+        }
+
+         .footer {
+    background: #f8f9fa;
+    padding: 40px 8%;
+    font-family: 'Proxima Nova', Arial, sans-serif;
+    color: #535766;
+    line-height: 1.5;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.footer-col h4 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    color: #282c3f;
+}
+
+.footer-col a {
+    display: block;
+    font-size: 13px;
+    color: #696b79;
+    text-decoration: none;
+    margin: 4px 0;
+}
+
+.footer-col img {
+    width: 120px;
+    margin: 6px 0;
+}
+
+.icons img {
+    width: 28px;
+    margin-right: 10px;
+}
+
+.footer-middle {
+    display: flex;
+    gap: 40px;
+    margin: 30px 0;
+}
+
+.policy-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.policy-box img {
+    width: 40px;
+}
+
+.footer-bottom h4 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #282c3f;
+}
+
+.footer-bottom p {
+    font-size: 13px;
+    line-height: 22px;
+    color:#696b79;
+}
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo img.svg" alt="logo">
+        </div>
+
+
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search for products, brands and more">
+        </div>
+
+
+        <div class="icons">
+            <div><i class="fa-solid fa-user"></i> Login</div>
+            <div><i class="fa-solid fa-cart-shopping"></i> Cart</div>
+            <div><i class="fa-solid fa-shop"></i> Become a seller</div>
+            <div><i class="fa-solid fa-bars"></i></div>
+
+        </div>
+    </nav>
+    <br>
+
+
+
+    <div class="header">
+        <div class="content"> <img src="new img.webp" alt=""><br>
+            <p>Minutes</p>
+        </div>
+        <div class="content"><img src="mobile.webp" alt="">
+            <p>Mobile & Tablets</p>
+        </div>
+        <div class="content"><img src="wear.webp" alt="">
+            <p>Fashion</p>
+        </div>
+        <div class="content"><img src="electro.webp" alt="">
+            <p>Electronics</p>
+        </div>
+        <div class="content"><img src="furniture.webp" alt="">
+            <p>Home & Furniture</p>
+        </div>
+        <div class="content"><img src="gadgets.webp" alt="">
+            <p>TVs & Appliances</p>
+        </div>
+        <div class="content"> <img src="flight.webp" alt="">
+            <p>Flight Bookings</p>
+        </div>
+        <div class="content"><img src="toys.webp" alt="">
+            <p>Beauty & Food</p>
+        </div>
+        <div class="content"><img src="wash.webp" alt="">
+            <p>Grocery</p>
+        </div>
+
+    </div>
+    <br>
+
+    <div class="banner">
+        <img src="banner1.webp" alt="">
+    </div>
+    <br>
+
+
+
+    <div class="top-deals-section">
+        <h2>Top Deals</h2>
+        <div class="deals-container">
+
+            <div class="deal-item">
+                <img src="projector.webp" alt="">
+                <h4>Projector</h4>
+                <p>From ₹6990</p>
+            </div>
+
+            <div class="deal-item">
+                <img src="speaker.webp" alt="">
+                <h4>Best Selling Mobile Speaker</h4>
+                <p>From ₹499</p>
+            </div>
+
+            <div class="deal-item">
+                <img src="computer.webp" alt="">
+                <h4>Monitors</h4>
+                <p>From ₹6599</p>
+            </div>
+            <div class="deal-item">
+                <img src="watch.webp" alt="">
+                <h4>Fastrack Smartwatch</h4>
+                <p>From ₹1,399</p>
+            </div>
+            <div class="deal-item">
+                <img src="printer.webp" alt="">
+                <h4>Printers</h4>
+                <p>From ₹2336</p>
+            </div>
+            <div class="deal-item">
+                <img src="Monitor.webp" alt="">
+                <h4>Monitor</h4>
+                <p>From ₹8279</p>
+            </div>
+            <div class="deal-item big-banner">
+                <img src="flight img.webp" alt="">
+            </div>
+        </div>
+    </div>
+
+
+   
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="wrapper">
+        <div class="main">
+            
+            <div class="hello">
+                <img src="shoe rack.webp" alt="">
+                <p>Shoe Rack</p>
+                <span>Min. 50% Off</span>
+            </div>
+            <div class="hello">
+                <img src="temple.webp" alt="">
+                <p>Home Temple</p>
+                <span>Min. 50% Off</span>
+            </div>
+            
+            <div class="hello">
+                <img src="wardrobes.webp" alt="">
+                <p>Collapsible Wardrobes</p>
+                <span>Min. 50% Off</span>
+            </div>
+            <div class="hello">
+                <img src="sofas.webp" alt="">
+                <p>Inflatable Sofa</p>
+                <span>Min. 50% Off</span>
+            </div>
+        </div>
+
+
+        <div class="main">
+            <div class="hello">
+                <img src="shoes.webp" alt="">
+                <p>Men's Sports Shoes</p>
+                <span>Min. 70% Off</span>
+            </div>
+            <div class="hello">
+                <img src="lap bags.webp" alt="">
+                <p>Home Temple</p>
+                <span>Min. 70% Off</span>
+            </div>
+            <div class="hello">
+                <img src="wrist watch.webp" alt="">
+                <p>Collapsible Wardrobes</p>
+                <span>Min. 90% Off</span>
+            </div>
+            <div class="hello">
+                <img src="slippers.webp" alt="">
+                <p>Inflatable Sofa</p>
+                <span>Min. 70% Off</span>
+            </div>
+        </div>
+    
+       <div class="main">
+        
+           <div class="hey">
+            <img src="ban.webp" alt="">
+           </div>
+       </div>
+    </div>
+    <br><br>
+
+
+     <div class="wrapper">
+        <div class="main">
+            <div class="hello">
+                <img src="shoe rack.webp" alt="">
+                <p>Shoe Rack</p>
+                <span>Min. 50% Off</span>
+            </div>
+            <div class="hello">
+                <img src="temple.webp" alt="">
+                <p>Home Temple</p>
+                <span>Min. 50% Off</span>
+            </div>
+            <div class="hello">
+                <img src="wardrobes.webp" alt="">
+                <p>Collapsible Wardrobes</p>
+                <span>Min. 50% Off</span>
+            </div>
+            <div class="hello">
+                <img src="sofas.webp" alt="">
+                <p>Inflatable Sofa</p>
+                <span>Min. 50% Off</span>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="hello">
+                <img src="shoe rack.webp" alt="">
+                <p>Shoe Rack</p>
+                <span>Min. 50% Off</span>
+            </div>
+            <div class="hello">
+                <img src="temple.webp" alt="">
+                <p>Home Temple</p>
+                <span>Min. 50% Off</span>
+            </div>
+            <div class="hello">
+                 <img src="wardrobes.webp" alt="">
+                <p>Collapsible Wardrobes</p>
+                <span>Min. 50% Off</span>
+            </div>
+            <div class="hello">
+                <img src="sofas.webp" alt="">
+                <p>Inflatable Sofa</p>
+                <span>Min. 50% Off</span>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="hello">
+                <img src="shoe rack.webp" alt="">
+                <p>Shoe Rack</p>
+                <span>Min. 50% Off</span>
+            </div>
+            <div class="hello">
+                <img src="temple.webp" alt="">
+                <p>Home Temple</p>
+                <span>Min. 50% Off</span>
+            </div>
+            <div class="hello">
+                <img src="wardrobes.webp" alt="">
+                <p>Collapsible Wardrobes</p>
+                <span>Min. 50% Off</span>
+            </div>
+            <div class="hello">
+                <img src="sofas.webp" alt="">
+                <p>Inflatable Sofa</p>
+                <span>Min. 50% Off</span>
+            </div>
+        </div> 
+        </div>
+        <br><br>
+
+
+        
+    <footer class="footer">
+    <div class="footer-top">
+
+        <div class="footer-col">
+            <h4>ONLINE SHOPPING</h4>
+            <a href="#">Men</a>
+            <a href="#">Women</a>
+            <a href="#">Kids</a>
+            <a href="#">Home</a>
+            <a href="#">Beauty</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>CUSTOMER POLICIES</h4>
+            <a href="#">Contact Us</a>
+            <a href="#">FAQ</a>
+            <a href="#">T&C</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Track Orders</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>USEFUL LINKS</h4>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Site Map</a>
+            <a href="#">Corporate Info</a>
+        </div>
+
+        <div class="footer-col app-section">
+            <h4>EXPERIENCE MYNTRA APP</h4>
+            <img src="goggle play.png">
+            <img src="play store.png">
+
+            <h4 style="margin-top: 20px;">KEEP IN TOUCH</h4>
+            <div class="icons">
+                <img src="facebook.png">
+                <img src="twitter.png">
+                <img src="yt.png">
+                <img src="insta.png">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-middle">
+        <div class="policy-box">
+            <img src="original.png">
+            <p><b>100% ORIGINAL</b> guarantee for all products</p>
+        </div>
+
+        <div class="policy-box">
+            <img src="return.png">
+            <p><b>Return within 14 days</b> of receiving your order</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+        <h4>POPULAR SEARCHES</h4>
+        <p>
+            Makeup | Dresses For Girls | T-Shirts | Sandals | Women Watches |
+            Bags | Backpacks | Heels | Sports Shoes | Puma Shoes | Adidas Shoes |
+            Kurti | Lipstick | Saree | Jewellery | Top Brands | etc...
+        </p>
+    </div>
+</footer>
+
+   
+</body>
+
+</html>
