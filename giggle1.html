@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToyLand Shop 🎀 - Fun Shopping for Kids!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #FF6EB4;
+    --yellow: #FFD93D;
+    --blue: #4FC3F7;
+    --purple: #CE93D8;
+    --green: #81C784;
+    --orange: #FF8A65;
+    --red: #EF5350;
+    --white: #fff;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #0a0a2e;
+    overflow-x: hidden;
+    min-height: 100vh;
+    color: #fff;
+  }
+
+  #star-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .toy-bg {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.13;
+    font-size: 3rem;
+    animation: floatToy linear infinite;
+    user-select: none;
+  }
+
+  @keyframes floatToy {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.13; }
+    90%  { opacity: 0.13; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .glitter {
+    position: fixed;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: 50%;
+    animation: glitterFall linear infinite;
+  }
+
+  @keyframes glitterFall {
+    0%   { transform: translateY(-10px) rotate(0deg) scale(1); opacity: 1; }
+    80%  { opacity: 0.7; }
+    100% { transform: translateY(100vh) rotate(720deg) scale(0.3); opacity: 0; }
+  }
+
+  .content { position: relative; z-index: 10; }
+
+  header {
+    background: linear-gradient(135deg, #2d0050 0%, #1a0030 40%, #002060 100%);
+    border-bottom: 4px solid var(--yellow);
+    box-shadow: 0 4px 30px rgba(255,217,61,0.4);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, var(--yellow), var(--pink), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 8px rgba(255,217,61,0.6));
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo span { font-size: 2rem; filter: none; -webkit-text-fill-color: initial; }
+
+  nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  nav a {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover { background: rgba(255,255,255,0.15); border-color: var(--yellow); transform: scale(1.05); }
+
+  .cart-btn {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: #fff;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.05rem;
+    border: none;
+    padding: 0.55rem 1.4rem;
+    border-radius: 999px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 15px rgba(255,110,180,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cart-btn:hover { transform: scale(1.07) rotate(-2deg); box-shadow: 0 6px 20px rgba(255,110,180,0.6); }
+  .cart-count {
+    background: var(--yellow);
+    color: #222;
+    font-size: 0.8rem;
+    font-weight: 800;
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #1a0040 0%, #000840 50%, #200050 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(255,110,180,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(79,195,247,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: #222;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.95rem;
+    padding: 0.35rem 1.2rem;
+    border-radius: 999px;
+    margin-bottom: 1.2rem;
+    animation: bounce 2s ease-in-out infinite;
+    box-shadow: 0 4px 15px rgba(255,217,61,0.5);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, var(--yellow) 0%, var(--pink) 40%, var(--blue) 70%, var(--green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(255,217,61,0.4));
+  }
+
+  .hero p {
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.85);
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    font-weight: 600;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    color: #fff;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.15rem;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 25px rgba(255,110,180,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 30px rgba(255,110,180,0.65); }
+
+  .btn-secondary {
+    background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
+    color: #222;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.15rem;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 25px rgba(255,217,61,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-secondary:hover { transform: translateY(-3px) scale(1.05); }
+
+  .hero-toys {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: heroFloat 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  .section { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; }
+
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    border-radius: 2px;
+    margin: 0.5rem auto 0;
+  }
+  .section-title.pink { color: var(--pink); }
+  .section-title.pink::after { background: var(--pink); box-shadow: 0 0 10px var(--pink); }
+  .section-title.yellow { color: var(--yellow); }
+  .section-title.yellow::after { background: var(--yellow); box-shadow: 0 0 10px var(--yellow); }
+  .section-title.blue { color: var(--blue); }
+  .section-title.blue::after { background: var(--blue); box-shadow: 0 0 10px var(--blue); }
+
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+
+  .cat-card {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    text-decoration: none;
+  }
+  .cat-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    border-color: var(--yellow);
+    box-shadow: 0 15px 40px rgba(255,217,61,0.3);
+  }
+  .cat-icon { font-size: 3rem; display: block; margin-bottom: 0.6rem; }
+  .cat-name { font-family: 'Fredoka One', cursive; font-size: 1rem; color: #fff; display: block; }
+
+  .cat-card.c1 { background: linear-gradient(135deg, rgba(255,110,180,0.2), rgba(206,147,216,0.2)); border-color: rgba(255,110,180,0.3); }
+  .cat-card.c2 { background: linear-gradient(135deg, rgba(255,217,61,0.2), rgba(255,138,101,0.2)); border-color: rgba(255,217,61,0.3); }
+  .cat-card.c3 { background: linear-gradient(135deg, rgba(79,195,247,0.2), rgba(129,199,132,0.2)); border-color: rgba(79,195,247,0.3); }
+  .cat-card.c4 { background: linear-gradient(135deg, rgba(206,147,216,0.2), rgba(79,195,247,0.2)); border-color: rgba(206,147,216,0.3); }
+  .cat-card.c5 { background: linear-gradient(135deg, rgba(129,199,132,0.2), rgba(255,217,61,0.2)); border-color: rgba(129,199,132,0.3); }
+  .cat-card.c6 { background: linear-gradient(135deg, rgba(255,138,101,0.2), rgba(239,83,80,0.2)); border-color: rgba(255,138,101,0.3); }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
+    border: 1.5px solid rgba(255,255,255,0.13);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    transform: translateY(-10px) rotate(1deg);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(255,217,61,0.2);
+    border-color: rgba(255,217,61,0.5);
+  }
+
+  .product-img {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .badge-new, .badge-sale, .badge-hot {
+    position: absolute;
+    top: 10px; right: 10px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    z-index: 2;
+  }
+  .badge-new { background: var(--green); color: #111; }
+  .badge-sale { background: var(--red); color: #fff; }
+  .badge-hot { background: var(--yellow); color: #111; }
+
+  .product-info { padding: 1.1rem; }
+  .product-name { font-family: 'Fredoka One', cursive; font-size: 1.05rem; margin-bottom: 0.3rem; color: #fff; }
+  .product-desc { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 0.8rem; line-height: 1.4; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-family: 'Fredoka One', cursive; font-size: 1.35rem; }
+  .price-old { font-size: 0.8rem; color: rgba(255,255,255,0.4); text-decoration: line-through; display: block; line-height: 1; }
+
+  .add-btn {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: #fff;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.9rem;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px rgba(255,110,180,0.4);
+  }
+  .add-btn:hover { transform: scale(1.1); box-shadow: 0 6px 18px rgba(255,110,180,0.6); }
+  .add-btn:active { transform: scale(0.95); }
+
+  .bg-pink   { background: linear-gradient(135deg, #3d0030, #250040); }
+  .bg-blue   { background: linear-gradient(135deg, #001040, #00204a); }
+  .bg-green  { background: linear-gradient(135deg, #002010, #001830); }
+  .bg-yellow { background: linear-gradient(135deg, #2a1500, #1a1000); }
+  .bg-purple { background: linear-gradient(135deg, #1a0040, #0a0025); }
+  .bg-orange { background: linear-gradient(135deg, #2a0a00, #1a1500); }
+
+  .promo-banner {
+    background: linear-gradient(135deg, #ff006e, #c800c8, #3d00d4);
+    border-radius: 28px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin: 0 2rem;
+    box-shadow: 0 10px 40px rgba(255,0,110,0.4);
+  }
+  .promo-banner h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+  .promo-banner p { font-size: 1.1rem; color: rgba(255,255,255,0.85); margin-bottom: 1.5rem; position: relative; }
+
+  .promo-toys {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0.25;
+    animation: heroFloat 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  footer {
+    background: linear-gradient(135deg, #0a0020, #000010);
+    border-top: 3px solid rgba(255,217,61,0.3);
+    padding: 2.5rem 2rem 1.5rem;
+    text-align: center;
+    margin-top: 3rem;
+  }
+  .footer-logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, var(--yellow), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+  }
+  .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .footer-links a { color: rgba(255,255,255,0.5); font-size: 0.9rem; text-decoration: none; font-weight: 600; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--yellow); }
+  .footer-bottom { font-size: 0.85rem; color: rgba(255,255,255,0.3); }
+
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: linear-gradient(135deg, #1a0040, #000830);
+    border: 2px solid var(--yellow);
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(255,217,61,0.4);
+    transform: translateX(200%);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .toast.show { transform: translateX(0); }
+
+  .stars { color: var(--yellow); font-size: 0.85rem; margin-bottom: 0.4rem; }
+  .sep { text-align: center; font-size: 1.8rem; padding: 1rem 0; opacity: 0.4; letter-spacing: 1rem; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 3rem 1.2rem 2.5rem; }
+    .products { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+    .promo-banner { margin: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="star-canvas"></canvas>
+
+<div class="content">
+
+  <header>
+    <div class="header-inner">
+      <div class="logo"><span>🧸</span> ToyLand Shop</div>
+      <nav>
+        <a href="#">🏠 Home</a>
+        <a href="#">🎁 Toys</a>
+        <a href="#">👗 Dress-Up</a>
+        <a href="#">🎨 Art</a>
+        <a href="#">📚 Books</a>
+      </nav>
+      <button class="cart-btn" onclick="showToast('🛒 Opening your cart!', '#FFD93D')">
+        🛒 My Cart <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-toys" style="top:10%; left:5%; animation-delay:0s;">🦄</div>
+    <div class="hero-toys" style="top:15%; right:8%; animation-delay:0.8s;">🚀</div>
+    <div class="hero-toys" style="bottom:15%; left:10%; animation-delay:1.6s;">🎮</div>
+    <div class="hero-toys" style="bottom:10%; right:5%; animation-delay:0.4s;">🧩</div>
+    <div class="hero-toys" style="top:40%; left:2%; animation-delay:2s;">⭐</div>
+    <div class="hero-toys" style="top:35%; right:2%; animation-delay:1.2s;">🌈</div>
+    <div class="hero-badge">✨ MAGICAL SALE — UP TO 50% OFF! ✨</div>
+    <h1>Shop the BEST<br>Toys in Town!</h1>
+    <p>Discover thousands of amazing toys, games & more — all made for kids like YOU! 🎉</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary" onclick="scrollToProducts()">🛍️ Shop Now!</a>
+      <a href="#" class="btn-secondary">🎁 Gift Ideas</a>
+    </div>
+  </section>
+
+  <div class="section">
+    <h2 class="section-title pink">🌈 Shop by Category</h2>
+    <div class="categories">
+      <a href="#" class="cat-card c1"><span class="cat-icon">🧸</span><span class="cat-name">Cuddly Toys</span></a>
+      <a href="#" class="cat-card c2"><span class="cat-icon">🚗</span><span class="cat-name">Vehicles</span></a>
+      <a href="#" class="cat-card c3"><span class="cat-icon">🎮</span><span class="cat-name">Games</span></a>
+      <a href="#" class="cat-card c4"><span class="cat-icon">🎨</span><span class="cat-name">Art & Crafts</span></a>
+      <a href="#" class="cat-card c5"><span class="cat-icon">📚</span><span class="cat-name">Books</span></a>
+      <a href="#" class="cat-card c6"><span class="cat-icon">🧩</span><span class="cat-name">Puzzles</span></a>
+      <a href="#" class="cat-card c1"><span class="cat-icon">👗</span><span class="cat-name">Dress-Up</span></a>
+      <a href="#" class="cat-card c3"><span class="cat-icon">🚀</span><span class="cat-name">Science</span></a>
+    </div>
+  </div>
+
+  <div class="sep">⭐ 🌟 ✨ 💫 ✨ 🌟 ⭐</div>
+
+  <div class="section" id="products">
+    <h2 class="section-title yellow">⭐ Super Popular Picks!</h2>
+    <div class="products">
+
+      <div class="product-card">
+        <div class="product-img bg-pink">🦄<span class="badge-hot">🔥 HOT</span></div>
+        <div class="product-info">
+          <div class="stars">★★★★★</div>
+          <div class="product-name">Rainbow Unicorn Plush</div>
+          <div class="product-desc">Super soft and fluffy! Lights up with 7 rainbow colors.</div>
+          <div class="product-footer">
+            <div class="price"><span class="price-old">₹999</span><span style="color:var(--yellow)">₹599</span></div>
+            <button class="add-btn" onclick="addToCart('Rainbow Unicorn')">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img bg-blue">🚀<span class="badge-new">🆕 NEW</span></div>
+        <div class="product-info">
+          <div class="stars">★★★★☆</div>
+          <div class="product-name">Galaxy Space Rocket</div>
+          <div class="product-desc">Launches 3 meters high! LED lights included.</div>
+          <div class="product-footer">
+            <div class="price" style="color:var(--blue)">₹849</div>
+            <button class="add-btn" onclick="addToCart('Galaxy Rocket')">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img bg-green">🎨<span class="badge-sale">🏷️ SALE</span></div>
+        <div class="product-info">
+          <div class="stars">★★★★★</div>
+          <div class="product-name">Glitter Art Kit</div>
+          <div class="product-desc">100 colors of glitter, stickers & canvas boards!</div>
+          <div class="product-footer">
+            <div class="price"><span class="price-old">₹750</span><span style="color:var(--green)">₹450</span></div>
+            <button class="add-btn" onclick="addToCart('Glitter Art Kit')">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img bg-yellow">🧩</div>
+        <div class="product-info">
+          <div class="stars">★★★★☆</div>
+          <div class="product-name">Magic 3D Puzzle</div>
+          <div class="product-desc">Build a glowing city! 500 glow-in-dark pieces.</div>
+          <div class="product-footer">
+            <div class="price" style="color:var(--yellow)">₹699</div>
+            <button class="add-btn" onclick="addToCart('3D Puzzle')">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img bg-purple">🎮<span class="badge-hot">🔥 HOT</span></div>
+        <div class="product-info">
+          <div class="stars">★★★★★</div>
+          <div class="product-name">Mini Game Console</div>
+          <div class="product-desc">50 built-in games, colorful buttons, 8hr battery!</div>
+          <div class="product-footer">
+            <div class="price"><span class="price-old">₹1499</span><span style="color:var(--purple)">₹999</span></div>
+            <button class="add-btn" onclick="addToCart('Game Console')">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img bg-orange">🤖<span class="badge-new">🆕 NEW</span></div>
+        <div class="product-info">
+          <div class="stars">★★★★★</div>
+          <div class="product-name">Robo Buddy Bot</div>
+          <div class="product-desc">Talks, dances & tells jokes! Your new robot friend.</div>
+          <div class="product-footer">
+            <div class="price" style="color:var(--orange)">₹1249</div>
+            <button class="add-btn" onclick="addToCart('Robo Buddy')">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img bg-pink">🏠<span class="badge-sale">🏷️ SALE</span></div>
+        <div class="product-info">
+          <div class="stars">★★★★★</div>
+          <div class="product-name">Dream Doll House</div>
+          <div class="product-desc">3-floor mansion with lights, elevator & furniture!</div>
+          <div class="product-footer">
+            <div class="price"><span class="price-old">₹2499</span><span style="color:var(--pink)">₹1599</span></div>
+            <button class="add-btn" onclick="addToCart('Doll House')">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img bg-blue">🔭</div>
+        <div class="product-info">
+          <div class="stars">★★★★☆</div>
+          <div class="product-name">Star Gazer Telescope</div>
+          <div class="product-desc">See the moon & stars up close from your backyard!</div>
+          <div class="product-footer">
+            <div class="price" style="color:var(--blue)">₹1099</div>
+            <button class="add-btn" onclick="addToCart('Telescope')">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="promo-banner">
+    <div class="promo-toys" style="left:3%; top:10%; animation-delay:0s;">🎉</div>
+    <div class="promo-toys" style="right:3%; top:10%; animation-delay:1s;">🎀</div>
+    <div class="promo-toys" style="left:15%; bottom:10%; animation-delay:0.5s;">🎈</div>
+    <div class="promo-toys" style="right:15%; bottom:10%; animation-delay:1.5s;">⭐</div>
+    <h2>🎉 BIRTHDAY SPECIAL! 🎉</h2>
+    <p>Get FREE gift wrapping + a mystery surprise toy on orders over ₹999!</p>
+    <a href="#" class="btn-secondary">🎁 Grab the Deal!</a>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title blue">🎀 New Arrivals This Week!</h2>
+    <div class="products">
+
+      <div class="product-card">
+        <div class="product-img bg-green">🌱<span class="badge-new">🆕 NEW</span></div>
+        <div class="product-info">
+          <div class="stars">★★★★★</div>
+          <div class="product-name">Grow-Your-Own Garden</div>
+          <div class="product-desc">Sunflower seeds, soil & tiny pots. Watch it grow!</div>
+          <div class="product-footer">
+            <div class="price" style="color:var(--green)">₹349</div>
+            <button class="add-btn" onclick="addToCart('Garden Kit')">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img bg-purple">🎭<span class="badge-new">🆕 NEW</span></div>
+        <div class="product-info">
+          <div class="stars">★★★★★</div>
+          <div class="product-name">Dress-Up Trunk</div>
+          <div class="product-desc">Princess, superhero & pirate costumes in one box!</div>
+          <div class="product-footer">
+            <div class="price" style="color:var(--purple)">₹899</div>
+            <button class="add-btn" onclick="addToCart('Dress-Up Trunk')">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img bg-orange">🥁<span class="badge-hot">🔥 HOT</span></div>
+        <div class="product-info">
+          <div class="stars">★★★★☆</div>
+          <div class="product-name">Mini Drum Kit</div>
+          <div class="product-desc">5 colorful drums + cymbals. Start your band today!</div>
+          <div class="product-footer">
+            <div class="price"><span class="price-old">₹1299</span><span style="color:var(--orange)">₹799</span></div>
+            <button class="add-btn" onclick="addToCart('Drum Kit')">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img bg-yellow">🐉</div>
+        <div class="product-info">
+          <div class="stars">★★★★★</div>
+          <div class="product-name">Dragon Plush XL</div>
+          <div class="product-desc">Huge 60cm dragon with fire-colored wings! So huggable.</div>
+          <div class="product-footer">
+            <div class="price" style="color:var(--yellow)">₹749</div>
+            <button class="add-btn" onclick="addToCart('Dragon Plush')">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">🧸 ToyLand Shop</div>
+    <div class="footer-links">
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+      <a href="#">FAQ</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">Privacy</a>
+    </div>
+    <div class="footer-bottom">Made with 💖 for kids everywhere · ToyLand Shop © 2025</div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">
+  <span id="toast-emoji">🛒</span> <span id="toast-msg">Added to cart!</span>
+</div>
+
+<script>
+const canvas = document.getElementById('star-canvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', () => { resize(); initStars(); });
+
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 250; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.8 + 0.2,
+      opacity: Math.random() * 0.9 + 0.1,
+      twinkle: Math.random() * Math.PI * 2
+    });
+  }
+}
+initStars();
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const t = Date.now() * 0.001;
+  stars.forEach(s => {
+    s.twinkle += 0.03;
+    const op = s.opacity * (0.6 + 0.4 * Math.sin(s.twinkle));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${op})`;
+    ctx.fill();
+  });
+  const glitterColors = ['#FFD93D','#FF6EB4','#4FC3F7','#CE93D8','#81C784','#FF8A65'];
+  glitterColors.forEach((c, i) => {
+    for (let j = 0; j < 3; j++) {
+      const x = (Math.sin(t * 0.7 + i * 1.3 + j * 2.1) * 0.5 + 0.5) * canvas.width;
+      const y = (Math.cos(t * 0.5 + i * 1.7 + j * 1.4) * 0.5 + 0.5) * canvas.height;
+      const size = 2 + Math.sin(t * 2 + i) * 1;
+      ctx.save();
+      ctx.globalAlpha = 0.7 * (0.5 + 0.5 * Math.sin(t * 3 + i * 2));
+      ctx.fillStyle = c;
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = c;
+      ctx.beginPath();
+      for (let k = 0; k < 5; k++) {
+        const angle = (k / 5) * Math.PI * 2 - Math.PI / 2;
+        const r = k % 2 === 0 ? size * 1.5 : size * 0.6;
+        const px = x + Math.cos(angle) * r;
+        const py = y + Math.sin(angle) * r;
+        k === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+const toyEmojis = ['🧸','🚗','🎮','🎨','🦄','🚀','🏆','🎁','🌈','⭐','🎯','🎲','🦕','🐶','🎠','🧩','🪄','🎪'];
+function spawnToy() {
+  const el = document.createElement('div');
+  el.className = 'toy-bg';
+  el.textContent = toyEmojis[Math.floor(Math.random() * toyEmojis.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (2 + Math.random() * 3) + 'rem';
+  const duration = 12 + Math.random() * 20;
+  el.style.animationDuration = duration + 's';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), duration * 1000);
+}
+setInterval(spawnToy, 1200);
+for (let i = 0; i < 6; i++) setTimeout(spawnToy, i * 600);
+
+const glitterColors2 = ['#FFD93D','#FF6EB4','#4FC3F7','#CE93D8','#81C784','#fff'];
+function spawnGlitter() {
+  const el = document.createElement('div');
+  el.className = 'glitter';
+  const size = 3 + Math.random() * 6;
+  el.style.width = size + 'px';
+  el.style.height = size + 'px';
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.top = '-10px';
+  el.style.background = glitterColors2[Math.floor(Math.random() * glitterColors2.length)];
+  el.style.boxShadow = `0 0 ${size}px ${el.style.background}`;
+  const duration = 4 + Math.random() * 6;
+  el.style.animationDuration = duration + 's';
+  el.style.animationDelay = Math.random() * 2 + 's';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), (duration + 2) * 1000);
+}
+setInterval(spawnGlitter, 200);
+for (let i = 0; i < 30; i++) setTimeout(spawnGlitter, i * 100);
+
+let cartCount = 0;
+function addToCart(item) {
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  showToast('🎉 ' + item + ' added to cart!', '#FFD93D');
+}
+
+let toastTimer;
+function showToast(msg, color) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.style.borderColor = color;
+  toast.style.boxShadow = '0 8px 30px ' + color + '55';
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+function scrollToProducts() {
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
